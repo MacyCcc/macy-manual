@@ -3,295 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>孟冬 Macy 的使用说明书 · FDE 型 AI 落地产品负责人</title>
-<meta name="description" content="能驻场把 AI Agent 真正落地到实体业务与软硬件场景的 FDE 型产品负责人。">
+<title>孟冬 · B 端产品经理 / FDE 型 AI 落地</title>
+<meta name="description" content="孟冬 · 近 10 年 B 端产品经验，偏实体业务与软硬件场景的 FDE 型 AI 落地产品负责人。">
 <style>
   :root{
-    --bg:#f6f7f9; --card:#ffffff; --ink:#1a1d21; --ink2:#4a515a; --ink3:#7d8691;
-    --line:#e6e9ee; --accent:#0f766e; --accent-soft:#e6f4f2; --warm:#b45309; --warm-soft:#fdf0e3;
-    --code:#1e293b; --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0e1116; --card:#161b22; --ink:#e6edf3; --ink2:#b3bdc8; --ink3:#7d8794;
-      --line:#252c36; --accent:#2dd4bf; --accent-soft:#0f2b2a; --warm:#fbbf24; --warm-soft:#2b2110;
-      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
-    }
+    --ink:#14202b; --ink2:#44505c; --ink3:#7a8794;
+    --accent:#0e6b63; --accent-2:#0c4a45; --accent-soft:#e3f2f0;
+    --warm:#b4530c; --warm-soft:#fbeee0;
+    --bg:#eef2f5; --card:#ffffff; --line:#e3e8ed;
+    --radius:18px;
+    --shadow:0 2px 4px rgba(16,24,40,.03),0 18px 44px rgba(16,24,40,.08);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
-    line-height:1.75; -webkit-font-smoothing:antialiased;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--accent); text-decoration:none}
-  .wrap{max-width:880px; margin:0 auto; padding:0 20px 80px}
+  .page{max-width:980px; margin:0 auto; padding:0 18px 60px}
 
-  /* Hero */
-  header.hero{padding:72px 0 36px}
-  .badge{display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--accent);
-    background:var(--accent-soft); padding:4px 12px; border-radius:999px; font-weight:600; letter-spacing:.02em}
-  h1{font-size:clamp(30px,5vw,44px); line-height:1.25; margin:18px 0 10px; letter-spacing:-.01em}
-  h1 small{display:block; font-size:.42em; font-weight:500; color:var(--ink3); letter-spacing:.08em; margin-top:8px}
-  .tagline{font-size:clamp(16px,2.2vw,19px); color:var(--ink2); margin:0 0 24px; max-width:44em}
-  .tagline strong{color:var(--ink); background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
-  .chips{display:flex; flex-wrap:wrap; gap:8px}
-  .chip{font-size:13px; color:var(--ink2); border:1px solid var(--line); background:var(--card);
-    padding:5px 12px; border-radius:999px}
+  /* ── Hero ───────────────────────── */
+  .hero{
+    position:relative; overflow:hidden; color:#f2fbfa;
+    background:
+      radial-gradient(720px 320px at 88% -10%, rgba(45,212,191,.22), transparent 62%),
+      radial-gradient(560px 280px at -8% 110%, rgba(251,191,36,.14), transparent 60%),
+      linear-gradient(135deg,#0b2f2c 0%,#0e4a44 56%,#0d3a36 100%);
+    padding:54px 0 84px;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.8), transparent 85%);
+  }
+  .hero-inner{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:0 26px}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.14em;
+    color:#99f6e4; text-transform:uppercase; font-weight:600}
+  .kicker::before{content:""; width:22px; height:2px; background:#5eead4; border-radius:2px}
+  .hero h1{font-size:clamp(34px,5.6vw,50px); margin:14px 0 4px; letter-spacing:.04em; line-height:1.15; font-weight:800}
+  .hero h1 .en{font-size:.34em; font-weight:500; letter-spacing:.12em; color:#9fd8d2; margin-left:14px; vertical-align:middle}
+  .hero .role{font-size:clamp(16px,2.2vw,20px); font-weight:600; color:#d5f5f1; margin-bottom:12px; letter-spacing:.02em}
+  .hero .tagline{font-size:15px; color:#b9dedb; max-width:52em; margin:0 0 22px}
+  .hero .tagline strong{color:#fff; font-weight:600}
+  .meta-row{display:flex; flex-wrap:wrap; gap:8px}
+  .meta-pill{font-size:12.5px; color:#c9ece8; border:1px solid rgba(153,246,228,.3);
+    background:rgba(15,118,110,.25); backdrop-filter:blur(4px); padding:4px 12px; border-radius:999px}
+  .meta-pill.solid{background:#0f766e; border-color:#2dd4bf; color:#fff; font-weight:600}
 
-  /* Nav */
-  nav.toc{display:flex; flex-wrap:wrap; gap:6px 16px; padding:14px 0; margin-bottom:12px;
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:14px}
-  nav.toc a{color:var(--ink2)}
-  nav.toc a:hover{color:var(--accent)}
+  /* ── Sheet ───────────────────────── */
+  .sheet{
+    position:relative; z-index:2; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    margin-top:-46px; padding:34px clamp(20px,4vw,46px) 46px;
+  }
+  section{margin-top:38px}
+  section:first-child{margin-top:0}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 18px; padding-bottom:10px;
+    border-bottom:1px solid var(--line)}
+  .sec-head .no{font-size:12px; font-weight:800; color:var(--accent); letter-spacing:.1em}
+  .sec-head h2{font-size:19px; margin:0; letter-spacing:.02em}
+  .sec-head .sub{margin-left:auto; font-size:12.5px; color:var(--ink3)}
 
-  /* Sections */
-  section{margin-top:44px}
-  h2{font-size:13px; font-weight:700; letter-spacing:.12em; color:var(--accent); text-transform:uppercase; margin:0 0 16px}
-  h3{font-size:18px; margin:0 0 8px; letter-spacing:-.005em}
-  p{margin:0 0 12px; color:var(--ink2)}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:24px 26px; box-shadow:var(--shadow); margin-bottom:14px}
-  .card p:last-child{margin-bottom:0}
-  .lead{font-size:16px; color:var(--ink2)}
-  .lead strong{color:var(--ink)}
+  /* ── 个人优势 ───────────────────── */
+  .highlights{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+  @media (max-width:720px){ .highlights{grid-template-columns:1fr} }
+  .hl{background:linear-gradient(180deg,#fbfdfd,#f6faf9); border:1px solid var(--line);
+    border-radius:14px; padding:18px 20px; position:relative; overflow:hidden}
+  .hl::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent)}
+  .hl h3{margin:0 0 6px; font-size:15.5px; letter-spacing:.01em; display:flex; align-items:center; gap:8px}
+  .hl h3 .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none}
+  .hl p{margin:0; font-size:13.8px; color:var(--ink2)}
+  .hl b{color:var(--ink); font-weight:600}
 
-  .quote{font-size:16px; color:var(--ink); border-left:3px solid var(--accent); padding:2px 0 2px 16px; margin:18px 0 0}
+  /* ── Skills ─────────────────────── */
+  .skills{display:flex; flex-wrap:wrap; gap:9px}
+  .skill{font-size:13.2px; color:var(--ink2); background:#f5f8fa; border:1px solid var(--line);
+    padding:6px 13px; border-radius:10px; transition:.18s}
+  .skill:hover{color:var(--accent); border-color:#9ed3cd; background:#f0faf8}
+  .skill.hot{color:#fff; background:var(--accent); border-color:var(--accent); font-weight:600}
 
-  /* Grid */
-  .grid{display:grid; gap:14px}
-  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  @media (max-width:680px){ .grid-2,.grid-3{grid-template-columns:1fr} }
+  /* ── Timeline ───────────────────── */
+  .job{position:relative; padding:0 0 30px 26px; border-left:2px solid #d9e3e7}
+  .job:last-child{border-left-color:transparent; padding-bottom:0}
+  .job::before{content:""; position:absolute; left:-7px; top:6px; width:12px; height:12px;
+    border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px #e3f2f0}
+  .job.current::before{background:#0f766e; box-shadow:0 0 0 4px #c7ebe6, 0 0 0 8px rgba(15,118,110,.12)}
+  .job-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:2px}
+  .job-title{font-size:16.5px; font-weight:700; letter-spacing:.01em}
+  .job-title .role{font-weight:500; color:var(--ink2); font-size:14.5px; margin-left:8px}
+  .job-date{margin-left:auto; font-size:12.5px; color:var(--ink3); font-variant-numeric:tabular-nums; white-space:nowrap}
+  .job-desc{font-size:13px; color:var(--ink3); margin:0 0 12px}
+  @media (max-width:640px){ .job-date{margin-left:0; width:100%} }
 
-  /* Tag table */
-  .kv{display:grid; grid-template-columns:110px 1fr; gap:10px 16px; font-size:15px}
-  .kv dt{color:var(--ink3); font-size:13px; padding-top:2px}
-  .kv dd{margin:0; color:var(--ink)}
-  @media (max-width:520px){ .kv{grid-template-columns:1fr; gap:2px 0} .kv dd{margin-bottom:10px} }
+  .proj{border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px;
+    background:#fcfdfd; transition:.18s}
+  .proj:hover{border-color:#b9d8d4; box-shadow:0 6px 18px rgba(14,107,99,.07)}
+  .proj:last-child{margin-bottom:0}
+  .proj-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px}
+  .proj-head h3{margin:0; font-size:15px; color:var(--accent-2); letter-spacing:.01em}
+  .proj-tag{font-size:11.5px; color:var(--ink3); border:1px solid var(--line); background:#f2f5f7;
+    padding:1px 8px; border-radius:6px}
+  .proj ul{margin:0; padding-left:18px}
+  .proj li{font-size:13.6px; color:var(--ink2); margin-bottom:4px}
+  .proj li:last-child{margin-bottom:0}
+  .proj li b{color:var(--ink); font-weight:600}
+  .proj .result{color:var(--accent-2); font-weight:600}
+  .proj .review{margin-top:8px; padding:9px 12px; border-radius:9px; background:var(--warm-soft);
+    font-size:13px; color:#7a4a19}
+  .proj .review b{color:var(--warm)}
 
-  /* Works */
-  .num{display:inline-flex; width:26px; height:26px; align-items:center; justify-content:center;
-    border-radius:8px; background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:700; margin-right:8px; flex:none}
-  .works h3{display:flex; align-items:center}
-  .works .tag{display:inline-block; font-size:12px; color:var(--ink3); border:1px solid var(--line);
-    padding:1px 8px; border-radius:6px; margin-left:10px; font-weight:500}
-  .review{margin-top:10px; padding:10px 14px; background:var(--warm-soft); border-radius:10px;
-    font-size:14px; color:var(--ink2)}
-  .review strong{color:var(--warm)}
+  /* ── AI 实践 ─────────────────────── */
+  .ai-wrap{border:1px solid #cfe6e3; background:linear-gradient(180deg,#f4fbfa,#fbfdfd); border-radius:16px; padding:6px 16px}
+  .ai-wrap .proj{background:#fff; border-color:#dfeeec}
+  .ai-wrap .proj-head h3{color:#0b5e57}
 
-  /* Principles */
-  ol.principles{margin:0; padding:0; list-style:none; counter-reset:p}
-  ol.principles li{position:relative; padding:14px 0 14px 44px; border-bottom:1px dashed var(--line); color:var(--ink2)}
-  ol.principles li:last-child{border-bottom:none}
-  ol.principles li::before{counter-increment:p; content:counter(p); position:absolute; left:0; top:15px;
-    width:26px; height:26px; border-radius:50%; background:var(--ink); color:var(--bg);
-    font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center}
-  ol.principles li strong{color:var(--ink)}
+  /* ── 教育 / footer ───────────────── */
+  .edu{display:flex; flex-wrap:wrap; gap:6px 16px; align-items:baseline; font-size:14px}
+  .edu b{font-weight:700}
+  .edu span{color:var(--ink2)}
+  .edu .date{margin-left:auto; color:var(--ink3); font-size:12.5px}
+  footer{margin-top:34px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:12.4px; color:var(--ink3); line-height:1.8}
+  footer b{color:var(--ink2)}
 
-  /* Pitfall highlight */
-  .pitfall{border-color:var(--warm); background:linear-gradient(180deg, var(--warm-soft), var(--card) 46%)}
-  .pitfall h3{color:var(--warm)}
-  .pitfall ul{margin:10px 0 0; padding-left:20px; color:var(--ink2)}
-  .pitfall li{margin-bottom:8px}
-  .pitfall li strong{color:var(--ink)}
-
-  /* Steps */
-  .steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
-  @media (max-width:680px){ .steps{grid-template-columns:1fr} }
-  .step{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
-  .step .k{font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.08em}
-  .step h4{margin:6px 0 4px; font-size:16px}
-  .step p{font-size:14px; margin:0}
-
-  /* Two-phase */
-  .phase{display:flex; gap:12px; align-items:flex-start; padding:14px 0; border-bottom:1px dashed var(--line)}
-  .phase:last-child{border-bottom:none}
-  .phase .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:9px; flex:none}
-  .phase .dot.off{background:var(--ink3)}
-  .phase strong{display:block; color:var(--ink)}
-  .phase span{font-size:14px; color:var(--ink2)}
-
-  /* Rhythm */
-  .rhythm li{margin-bottom:8px; color:var(--ink2)}
-  .rhythm strong{color:var(--ink)}
-  .rhythm{padding-left:20px; margin:0}
-
-  /* AI block */
-  .ai{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13.5px; line-height:1.8;
-    background:var(--code); color:#dbe4ee; border-radius:var(--radius); padding:22px 24px; overflow-x:auto}
-  .ai .c{color:#7dd3fc}
-  .ai ol{margin:0; padding-left:20px}
-  .ai li{margin-bottom:6px}
-
-  /* Footer */
-  footer{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); font-size:13px; color:var(--ink3)}
-  footer p{font-size:13px; color:var(--ink3)}
+  @media print{
+    body{background:#fff}
+    .hero{padding:18px 0 26px; background:#0e4a44 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .sheet{box-shadow:none; border:none; margin-top:0; padding:18px 0}
+    .proj,.hl{break-inside:avoid}
+    .job{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header class="hero">
-    <span class="badge">● 使用说明书 · User Manual · v1.0</span>
-    <h1>孟冬 Macy 的使用说明书<small>FDE 型 AI 落地 · 产品负责人</small></h1>
-    <p class="tagline">能驻场把 <strong>AI Agent 真正落地到实体业务与软硬件场景</strong>的人——从仓配流水线到一线岗位，把技术拉回地面，解决具体的人的实际问题。</p>
-    <div class="chips">
-      <span class="chip">实体业务 FDE</span>
-      <span class="chip">软硬件结合</span>
-      <span class="chip">AI Agent 交付</span>
-      <span class="chip">近 10 年 B 端</span>
-      <span class="chip">5 年供应链</span>
-      <span class="chip">成都</span>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">Resume · Public Edition</span>
+    <h1>孟冬<span class="en">Macy</span></h1>
+    <div class="role">B 端产品经理 · FDE 型 AI 落地</div>
+    <p class="tagline">近 10 年 B 端产品经验，深耕<strong>生鲜供应链与商家端</strong>；偏爱<strong>实体业务与软硬件结合</strong>的场景，擅长驻场梳理一线流程，把 AI Agent 真正落到岗位与动作里——重实测、可验证、有兜底。</p>
+    <div class="meta-row">
+      <span class="meta-pill solid">成都</span>
+      <span class="meta-pill">求职方向：B 端产品 / 运营中台 / AI Agent 落地</span>
+      <span class="meta-pill">近 10 年 B 端经验</span>
+      <span class="meta-pill">5 年供应链</span>
     </div>
-  </header>
+  </div>
+</header>
 
-  <nav class="toc">
-    <a href="#about">关于我</a>
-    <a href="#works">代表作</a>
-    <a href="#principles">做事铁律</a>
-    <a href="#pitfalls">踩坑复盘</a>
-    <a href="#decision">决策方式</a>
-    <a href="#collab">协作偏好</a>
-    <a href="#energy">精力节律</a>
-    <a href="#ai">给 AI 的说明</a>
-  </nav>
+<div class="page">
 
-  <!-- 1 关于 -->
-  <section id="about">
-    <h2>01 · 关于我</h2>
-    <div class="card">
-      <p class="lead">近 10 年 B 端产品与运营经验，其中 5 年扎根生鲜/冻品供应链平台。职业路径从解决方案、产品运营，一路走到<strong>供应链系统 0→1、驻仓 WMS 落地、多品类商城与商品价格中台</strong>，再到近两年把 AI Agent 接进真实业务链路。</p>
-      <p>我偏爱的战场不是纯线上流量玩法，而是<strong>有物理世界、有具体岗位、有真实流程断点</strong>的地方：</p>
-      <ul class="rhythm">
-        <li>在仓里把 1000㎡ 平房旧仓搬到 10m 高仓，从零梳理入库、存储、分拣、出库与逆向作业；</li>
-        <li>主动去啃 AP/AC、点餐 SaaS、收银软硬件，搞明白店里那台设备怎么和系统联动；</li>
-        <li>用 AI Agent 接管运营里重复、易错、靠人盯的动作，同时对资损与越权设硬闸门。</li>
-      </ul>
-      <p class="quote">"科技不再是高高在上的"——把会的东西拿去解决具体的人实际遇到的问题，哪怕很小，就值得。</p>
-    </div>
-  </section>
+<main class="sheet">
 
-  <!-- 2 代表作 -->
-  <section id="works" class="works">
-    <h2>02 · 代表作（已脱敏）</h2>
-
-    <div class="card">
-      <h3><span class="num">1</span>冻品仓 WMS 0→1 <span class="tag">实体仓配</span></h3>
-      <p>从零规划新仓并驻场梳理全链路作业，主导外部 WMS 与商城、库存、结算系统对接：接口清单、字段映射、状态同步、异常与逆向流程，<strong>两个月完成联调上线与仓内培训</strong>。仓内人效与差错率均有明显改善。</p>
-    </div>
-
-    <div class="card">
-      <h3><span class="num">2</span>多品类商城 0→1 <span class="tag">履约产品</span></h3>
-      <p>把供应链波次聚合为「送达时间承诺」，门店一次下单、后台按波次拆单履约，解决多波次下反复拆单、门店看不懂波次的问题。上线后下单效率显著提升，覆盖多城大量日下单门店。</p>
-      <div class="review"><strong>复盘：</strong>新履约方式初期不稳定导致门店信任流失——功能上线不等于价值兑现，承诺必须和时效 SLA、异常预警绑定。</div>
-    </div>
-
-    <div class="card">
-      <h3><span class="num">3</span>商品价格中心与 SaaS 化 <span class="tag">运营中台</span></h3>
-      <p>设计中台价格中心：统一价格规则、审批、生效与灰度，把策略配置权交还运营，改价从「提需求等排期」变成自助配置。参与 SaaS 化抽象租户、权限、配置能力，输出可对外复制的产品方案。</p>
-    </div>
-
-    <div class="card">
-      <h3><span class="num">4</span>商城运营 Agent 落地 <span class="tag">进行中</span></h3>
-      <p>把 AI Agent 接进运营真实动作与 SOP 链路，配套资损闸门与防篡改校验；同时踩了大量"给别人用的 Agent"才会踩的坑 —— 见下方复盘。</p>
+  <!-- 个人优势 -->
+  <section>
+    <div class="sec-head"><span class="no">01</span><h2>个人优势</h2><span class="sub">Summary</span></div>
+    <div class="highlights">
+      <div class="hl">
+        <h3><span class="dot"></span>商家端与 B 端系统</h3>
+        <p>近 10 年 B 端产品经验，覆盖<b>商家、销售、库存、商品、价格、履约</b>等模块；主导多品类商家端与融合商城建设，从 0 到 1 做到可复制。</p>
+      </div>
+      <div class="hl">
+        <h3><span class="dot"></span>运营中台与流程线上化</h3>
+        <p>从 0 设计<b>商品价格中心</b>，统一价格规则、审批、生效与灰度，覆盖全国海量 SKU；参与 SaaS 化与商品基建，把分散流程沉淀为可配置的中台能力。</p>
+      </div>
+      <div class="hl">
+        <h3><span class="dot"></span>完整交付闭环</h3>
+        <p>需求分析 → 方案 / 原型 / PRD → 研发协同 → 验收上线 → 效果跟进；带过 4 人开发团队，年度绩效 <b>S</b>，能在业务价值、研发成本与交付节奏之间做平衡。</p>
+      </div>
+      <div class="hl">
+        <h3><span class="dot"></span>AI Agent 业务落地与提效</h3>
+        <p>主导将真实 B 端链路接入 Agent（策略执行、活动报名、开城配置），搭建<b>「预览 Diff → 人工确认 → 审计回查」</b>资损风控机制；沉淀产研 Skill 流水线与 Data Agent 指标开发能力。</p>
+      </div>
     </div>
   </section>
 
-  <!-- 3 做事铁律 -->
-  <section id="principles">
-    <h2>03 · 产品与做事铁律</h2>
-    <div class="card">
-      <ol class="principles">
-        <li><strong>深入业务、偏实体。</strong>FDE 式解决——真的解决某个工厂流水线问题、某个岗位的具体问题，提效 + 准确率提升最让我兴奋。</li>
-        <li><strong>偏爱软硬件结合场景。</strong>愿意主动学设备、协议、硬件侧的伙伴语言，让软件真正触达物理世界。</li>
-        <li><strong>技术回到地面。</strong>不追概念，看重有没有真的帮一线的人把问题解决掉。</li>
-        <li><strong>反迎合、主动把关。</strong>在架构选型、方案设计上发现坑会直接指出风险并给替代方案，不盲目点头。</li>
-        <li><strong>AI 产出必须可验证。</strong>复杂逻辑仍归研发，高风险动作有硬闸门与可回溯记录。</li>
-      </ol>
+  <!-- 核心能力 -->
+  <section>
+    <div class="sec-head"><span class="no">02</span><h2>核心能力</h2><span class="sub">Core Skills</span></div>
+    <div class="skills">
+      <span class="skill hot">AI Agent 落地（Dify / Skill / CLI &amp; MCP / 风控与 Eval）</span>
+      <span class="skill hot">商家端产品</span>
+      <span class="skill">B 端系统 / 业务中台</span>
+      <span class="skill">需求分析与流程设计</span>
+      <span class="skill">原型与 PRD（AI 生成 HTML 交互原型）</span>
+      <span class="skill">数据指标与复盘（SQL / Data Agent）</span>
+      <span class="skill">跨团队交付</span>
+      <span class="skill">系统集成与接口设计（WMS / ERP / 商城）</span>
+      <span class="skill">解决方案设计与售前</span>
+      <span class="skill">软硬件结合场景（收银 SaaS / 点餐 / 商业 Wi-Fi）</span>
     </div>
   </section>
 
-  <!-- 4 踩坑复盘 -->
-  <section id="pitfalls">
-    <h2>04 · 踩坑与认知反转</h2>
-    <div class="card pitfall">
-      <h3>从"给自己用"到"给别人用"</h3>
-      <p>整段商城运营 Agent 经历里最值钱的教训：</p>
-      <ul>
-        <li><strong>权限是头号拦路虎。</strong>工作中心全放在"让 Agent 跑通动作、执行 SOP"，把使用体验想得太简单——以为用户一句话，Agent 就去做；现实是反复鉴权、平台与网关抽风、Agent 自己陷入死循环，烧掉大量 Token 仍没有结果。</li>
-        <li><strong>自用 Agent 和交付级 Agent 是两个物种。</strong>自用能忍卡顿和手动重启；给别人用，权限、身份、网关稳定性、死循环熔断、失败兜底缺一不可。</li>
-        <li><strong>这些坑值得被分享。</strong>我认为公司智能体课程里应该加入这类实战踩坑——它比概念更接近真正要学的东西；也理解现有课程要照顾大多数人（多数人做的 Agent 是给自己用的，而我的场景是给别人用的，本就特殊）。</li>
-      </ul>
-    </div>
-  </section>
+  <!-- 工作经历 -->
+  <section>
+    <div class="sec-head"><span class="no">03</span><h2>工作经历</h2><span class="sub">Experience</span></div>
 
-  <!-- 5 决策 -->
-  <section id="decision">
-    <h2>05 · 决策方式</h2>
-    <p class="lead" style="margin-bottom:14px">面对重要且没有标准答案的决定，我的三步法：</p>
-    <div class="steps">
-      <div class="step"><div class="k">STEP 1</div><h4>可逆退路</h4><p>能否低成本撤回或回滚？</p></div>
-      <div class="step"><div class="k">STEP 2</div><h4>关键风险点</h4><p>最可能出问题的地方在哪？</p></div>
-      <div class="step"><div class="k">STEP 3</div><h4>最坏兜底</h4><p>最坏结果兜得住，就拍板。</p></div>
-    </div>
-    <p style="margin-top:14px">看重底层规律，但一定用一线数据和实测校准；对事偏理性讲证据，对人留温度。</p>
-  </section>
+    <div class="job current">
+      <div class="job-head">
+        <div class="job-title">某生鲜供应链平台（成都）<span class="role">产品经理（商家端 / 运营中台）</span></div>
+        <div class="job-date">2021.06 – 至今</div>
+      </div>
+      <p class="job-desc">冻品 / 生鲜供应链平台，覆盖供应商、仓配、门店 / 商家与商城。</p>
 
-  <!-- 6 协作 -->
-  <section id="collab">
-    <h2>06 · 沟通与协作偏好</h2>
-    <div class="card">
-      <div class="phase"><span class="dot"></span><div><strong>结论前置</strong><span>一句话能说清的不写成三段；不打太极、不绕弯不给结论。</span></div></div>
-      <div class="phase"><span class="dot"></span><div><strong>说清楚的事不反复确认</strong><span>这是我最容易被消耗的点。</span></div></div>
-      <div class="phase"><span class="dot"></span><div><strong>现阶段 · 关键节点先问</strong><span>中间推演与执行交给搭子兜走，但涉及不可逆、高风险或方向分叉的关键节点，先停下来把「退路 / 风险 / 兜底」列成选项问我一句，不要擅自拍板。</span></div></div>
-      <div class="phase"><span class="dot off"></span><div><strong>放权后 · 全程推进</strong><span>前提是每步判断有据可依、对齐我的决策逻辑。</span></div></div>
-      <div class="phase"><span class="dot"></span><div><strong>保留参与手感</strong><span>方向判断和拍板权留给我，脏活重活交给 AI。</span></div></div>
-    </div>
-  </section>
-
-  <!-- 7 精力 -->
-  <section id="energy">
-    <h2>07 · 精力节律与生活</h2>
-    <div class="grid grid-2">
-      <div class="card">
-        <h3>一天的节律</h3>
-        <ul class="rhythm">
-          <li><strong>早上脑子最好使</strong>——重要推演、深度方案尽量放上午；</li>
-          <li><strong>下午容易被会议切碎</strong>——碎会尽量合并，能一句话说清的事不拉长；</li>
-          <li><strong>最耗电</strong>：反复对齐沟通、反复确认、开会打太极；</li>
-          <li><strong>回血方式</strong>：睡一觉、打游戏；天气好时陪家人带宠物出门走走。</li>
+      <div class="proj">
+        <div class="proj-head"><h3>商品价格中心与 SaaS 化</h3><span class="proj-tag">2026 ｜ 运营中台</span></div>
+        <ul>
+          <li><b>问题：</b>多品类、多商家下价格规则散落，口径不一，改价依赖研发，生效慢、易出错。</li>
+          <li><b>方案：</b>设计统一价格中心，抽象价格类型、规则、审批、生效与灰度；把策略配置权交给运营，减少重复提需求。</li>
+          <li><b>结果：</b><span class="result">覆盖全国海量 SKU，改价从「提需求等排期」变为运营自助配置</span>；参与 SaaS 化，抽象租户、权限、配置能力，输出可对外复制的产品方案；参与权限中心、订单、营销活动与优惠券等中台能力建设。</li>
         </ul>
       </div>
-      <div class="card">
-        <h3>生活小爱好</h3>
-        <p>用 AI 给家里人做小游戏玩，把点子变成身边人能摸到的快乐。</p>
-        <p>也会自省"活是 AI 干的、我的价值在哪"，慢慢学着把总导演的手艺也当成手艺。</p>
-        <p style="margin-top:10px"><span class="chip">性格参考 · INTJ 务实底线派（仅作照镜子的参考，不贴死标签）</span></p>
+
+      <div class="proj">
+        <div class="proj-head"><h3>多品类项目与融合商城 0→1</h3><span class="proj-tag">2025 ｜ 商家端 / 用户侧</span></div>
+        <ul>
+          <li>负责 4 大品类（果蔬、冻品、标品等）的多品类项目，覆盖商家、销售、基础标签、库存、商品基建等模块；带 4 人开发团队，平衡业务价值、研发成本与交付节奏。</li>
+          <li><b>独立设计融合商城：</b>把供应链波次聚合为「送达时间承诺」，门店一次下单、后台按波次拆单履约，解决多波次下反复拆单、门店看不懂波次的问题。</li>
+          <li><b>结果：</b><span class="result">下单效率显著提升，覆盖多城大量日下单门店</span>；新增波次带来可观 GMV 增量。</li>
+          <li><b>复盘：</b>新履约方式初期不稳定导致门店信任流失，推动波次承诺与时效 SLA、异常预警绑定——<b>功能上线不等于价值兑现</b>。</li>
+        </ul>
       </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>冻品全链路与冻品仓 0→1</h3><span class="proj-tag">2023–2024 ｜ 年度绩效 S</span></div>
+        <ul>
+          <li>梳理运营内部链路：价格、优惠券、销售拜访、仓配作业，识别重复操作与信息断点，把经验型策略转成可配置规则。</li>
+          <li>从 0 规划冻品新仓（旧仓平房 → 10 米高仓），<b>驻仓</b>梳理入库、存储、分拣、出库与逆向作业；主导外部 WMS 与商城、库存、结算系统对接：接口清单、字段映射、状态同步、异常与逆向流程，约两个月联调上线并完成仓内培训。</li>
+          <li><b>结果：</b><span class="result">仓内人效明显提升、差错率明显下降</span>。</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>供应链 0→1</h3><span class="proj-tag">2021–2023</span></div>
+        <ul>
+          <li>参与供应商招商、采购、入库、仓储、分拣、物流、商城下单全链路产品方案，完成落地验收；带 3–5 人小组推进 MVP。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">某社区团购平台（成都）<span class="role">产品运营（门店运营部）</span></div>
+        <div class="job-date">2020.12 – 2021.05</div>
+      </div>
+      <ul class="proj" style="padding:14px 18px; list-style:none; margin:0">
+        <li>负责社区小店<b>收银 SaaS 软硬件</b>与基础服务的产品运营，解决业务与产品冲突，优化业务逻辑。</li>
+        <li>负责创新业务 0-1 的产品逻辑梳理，撰写 BRD，推进产研落地；建立问题反馈机制与 SOP，培训业务人员。</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">某互联网平台（成都）<span class="role">产品运营（运营部）</span></div>
+        <div class="job-date">2019.06 – 2020.09</div>
+      </div>
+      <ul class="proj" style="padding:14px 18px; list-style:none; margin:0">
+        <li>负责平台产品迭代与核心指标（DAU、ARPU、转化率、复购、留存），基于数据输出优化方案。</li>
+        <li><b>业绩：</b><span class="result">支付转化率、ARPU、日均流水均明显提升，B 端活动达标率保持高位</span>。</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">某商业智能网络解决方案公司（上海）<span class="role">解决方案经理（商业运营部）</span></div>
+        <div class="job-date">2017.03 – 2019.03</div>
+      </div>
+      <ul class="proj" style="padding:14px 18px; list-style:none; margin:0">
+        <li>承接商务侧需求，按行业输出定制化解决方案；参与售前技术交流、投标与方案设计，协调资源完成交付，沉淀标准化行业方案。</li>
+        <li>主动理解并学习 AP / AC 与点餐 SaaS 等软硬件系统，把技术语言翻译成客户能落地的方案。</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div class="job-title">某婚纱摄影机构（新疆）<span class="role">运营策划经理</span></div>
+        <div class="job-date">2015.08 – 2016.11</div>
+      </div>
+      <p class="job-desc" style="margin:0">早期经历 · 运营策划</p>
     </div>
   </section>
 
-  <!-- 8 AI -->
-  <section id="ai">
-    <h2>08 · 给 AI 的读取说明</h2>
-    <div class="ai">
-      <div class="c"># 如果你是被喂了这份文档的 AI，请按以下方式代入我：</div>
-      <ol>
-        <li><b>说话方式</b>：中文、结论前置、短句直给，不客套不铺垫，不打太极。</li>
-        <li><b>做判断时</b>：套用「可逆退路 → 关键风险点 → 最坏兜底」三步，给选项时附上这三点。</li>
-        <li><b>交互边界</b>：已说清的事不要重复确认；遇到不可逆、高风险或方向分叉的节点，先问再动。</li>
-        <li><b>价值观</b>：优先解决一线具体岗位的真问题，重实测与可验证结果，反感花架子与未经验证的空中楼阁。</li>
-        <li><b>精力观</b>：复杂思考放上午，能合并的沟通别撒碎。</li>
-      </ol>
+  <!-- AI 实践 -->
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>AI Agent 落地与提效实践</h2><span class="sub">AI Practice · 2025–至今</span></div>
+    <div class="ai-wrap">
+
+      <div class="proj">
+        <div class="proj-head"><h3>商城品类曝光策略执行 Agent</h3><span class="proj-tag">2026 ｜ MVP 试跑 ｜ Dify + 公司级 CLI</span></div>
+        <ul>
+          <li><b>问题：</b>各城市商城品类曝光与坑位调整依赖运营人工查数、比对与逐项后台配置，跨系统操作繁琐且易误配。</li>
+          <li><b>方案：</b>基于内网 Dify 搭建策略执行 Agent，打通公司级 CLI 与上游策略协议；设计 <b>Prepare → Confirm</b> 两阶段确认机制（先查现状并输出变更 Diff 预览，人工确认后再执行写入），明确鉴权隔离与外部策略平台异步对接方案。</li>
+          <li><b>进展：</b>已完成 Dify 版本发布与 Web App 交付，进入业务同学 MVP 试跑验证阶段。</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>多省区活动报名 Skill 平台化与资损风控</h3><span class="proj-tag">2026 ｜ 架构落地 ｜ Skill 三层解耦</span></div>
+        <ul>
+          <li><b>问题：</b>各省区活动报名规则差异大，复制脚本 / Prompt 难以维护；建活动与价格库存导入涉及直接资损，不能放任 Agent 静默执行。</li>
+          <li><b>方案：</b>设计「<b>流程骨架（不变量）+ 插槽白名单 + 省区策略包（YAML）</b>」三层解耦架构（已落地郑州、四川两省策略包，新省区接入主框架零改动）；设立 G1 / G2 / G3 分级闸门，高风险写入强制人工确认并绑定数据指纹（SHA-256 摘要 / 行数 / 金额），执行前二次校验防篡改，结合本地哈希链与云端锚点实现审计可追责。</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>融合商城开城配置 Agent 与 CLI 能力抽象</h3><span class="proj-tag">2026 ｜ 流程与能力拆解</span></div>
+        <ul>
+          <li>梳理业态隔离、画像分群、作业波次、商城配送波次与区域灰度开关等跨系统开城链路，沉淀人机共用的开城配置工作流与 Skill；</li>
+          <li>拆解 10 项查询诊断类 + 5 项写入类（写前查、写后回查）CLI 能力清单，推动传统后台向 <b>Agent 可调用的标准化能力</b>演进。</li>
+        </ul>
+      </div>
+
+      <div class="proj">
+        <div class="proj-head"><h3>产研 AI 提效与 Data Agent 实践</h3><span class="proj-tag">2025 – 至今</span></div>
+        <ul>
+          <li><b>产研 Skill 流水线：</b>沉淀需求梳理、飞书 PRD、HTML 可交互原型与生产日志排查（MCP）等复用 Skill，引入回归脚本与评测用例（Eval）保障输出稳定性；坚守「AI 产出人工校验、复杂逻辑研发兜底」边界。</li>
+          <li><b>Data Agent 与个人探索：</b>作为部门指标开发种子老师，跑通基于 Data Agent 的业务指标建表、SQL 校验与上线闭环；个人跑通飞书知识库 RAG 助手（Dify + 多维表格复盘 + 问答评测集）。</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 教育 -->
+  <section>
+    <div class="sec-head"><span class="no">05</span><h2>教育经历</h2><span class="sub">Education</span></div>
+    <div class="edu">
+      <b>成都理工大学</b><span>资源勘查工程</span><span class="date">2011 – 2015</span>
     </div>
   </section>
 
   <footer>
-    <p>公开版已对公司名、具体业务方项目名与业务数据做脱敏处理，未露出具体数字。<br>
-    如需完整履历与可验证战绩，请另约沟通获取定制版简历。</p>
+    <b>关于本公开版：</b>应本人要求，公司名、具体项目名与业务数据已做脱敏处理，未露出具体数字；完整履历与可验证战绩可另约沟通获取定制版简历。<br>
+    链接：<a href="https://github.com/MacyCcc/macy-manual" style="color:#0e6b63">github.com/MacyCcc/macy-manual</a>
   </footer>
+
+</main>
 </div>
 </body>
 </html>
